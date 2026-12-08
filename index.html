@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Milestone 4 — Simple Model Orbit (Clip &amp; Source Evidence)</title>
+  <style>
+    :root {
+      --bg: #0f141c;
+      --panel: #171e29;
+      --border: #263244;
+      --text: #eef2f7;
+      --muted: #98a6b8;
+      --accent: #e09145;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    header {
+      padding: 16px 24px;
+      background: #131923;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    header h1 { margin: 0; font-size: 1.15rem; }
+    header p { margin: 2px 0 0; color: var(--muted); font-size: 0.88rem; }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      padding: 8px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--panel);
+      color: var(--text);
+      text-decoration: none;
+      font-size: 0.86rem;
+      font-weight: 600;
+    }
+    .btn-primary { background: var(--accent); border-color: var(--accent); color: #1a1107; }
+    main {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 20px 24px 40px;
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 20px;
+    }
+    @media (max-width: 900px) { main { grid-template-columns: 1fr; } }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .card-head {
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+    video { width: 100%; display: block; background: #384252; }
+    #viewport { width: 100%; height: 380px; background: #384252; position: relative; }
+    .hud {
+      position: absolute;
+      left: 12px;
+      bottom: 12px;
+      background: rgba(15, 20, 28, 0.86);
+      border: 1px solid var(--border);
+      padding: 6px 10px;
+      border-radius: 6px;
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      font-size: 0.8rem;
+    }
+    .scrubber {
+      padding: 12px 16px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .scrubber input { flex: 1; }
+    .mini-btn {
+      padding: 5px 10px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: #10161f;
+      color: var(--text);
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
+    .mini-btn.active { border-color: var(--accent); color: var(--accent); }
+    pre {
+      margin: 0;
+      padding: 16px;
+      background: #0b0f15;
+      color: #d6e0ec;
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      font-size: 0.8rem;
+      overflow: auto;
+      height: 410px;
+      white-space: pre-wrap;
+    }
+    .meta {
+      padding: 12px 16px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.83rem;
+    }
+    .span-full { grid-column: 1 / -1; }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Milestone 4 — A Simple Model Orbit (Clip &amp; Source Evidence)</h1>
+      <p>Named <code>Orbit</code> empty rotated 0&deg; (Frame 1) &rarr; 360&deg; (Frame 121) with LINEAR interpolation &bull; Frames 1&ndash;120 @ 24 fps</p>
+    </div>
+    <div class="actions">
+      <a class="btn btn-primary" href="orbit_clip.webm" download>Download Clip (.webm)</a>
+      <a class="btn" href="create_orbit_project.py" download>create_orbit_project.py</a>
+      <a class="btn" href="https://github.com/ravirio06/simple-model-orbit" target="_blank">GitHub Repo</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="card">
+      <div class="card-head">
+        <span>Rendered Orbit Clip (<code>orbit_clip.webm</code> &bull; 120 frames / 5.0s)</span>
+        <a class="mini-btn" href="orbit_clip.webm" target="_blank" style="text-decoration:none;">Open Raw Clip</a>
+      </div>
+      <video controls autoplay loop muted playsinline src="orbit_clip.webm"></video>
+      <div class="meta">
+        Complete 360&deg; camera rig orbit at a constant angular velocity of 3.0&deg;/frame (LINEAR F-curve interpolation).
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <span>Blender Source Script (<code>create_orbit_project.py</code>)</span>
+        <button id="copyBtn" class="mini-btn" type="button">Copy</button>
+      </div>
+      <pre id="codeView">Loading...</pre>
+    </section>
+
+    <section class="card span-full">
+      <div class="card-head">
+        <span>Interactive 3D Orbit Inspector (Scrub frames 1&ndash;120)</span>
+        <button id="playBtn" class="mini-btn active" type="button">Pause</button>
+      </div>
+      <div id="viewport">
+        <div id="hud" class="hud">Rig: Orbit | Frame: 001 / 120 | Z Rotation: 0.0&deg; | LINEAR (3.0&deg;/frame)</div>
+      </div>
+      <div class="scrubber">
+        <span style="font-size:0.82rem;color:#98a6b8;">Frame:</span>
+        <input id="frameSlider" type="range" min="1" max="120" value="1" step="1" />
+        <span id="frameLabel" style="font-family:monospace;font-size:0.85rem;">1 / 120</span>
+      </div>
+    </section>
+  </main>
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"
+      }
+    }
+  </script>
+  <script type="module">
+    import * as THREE from 'three';
+
+    const container = document.getElementById('viewport');
+    const hud = document.getElementById('hud');
+    const slider = document.getElementById('frameSlider');
+    const frameLabel = document.getElementById('frameLabel');
+    const playBtn = document.getElementById('playBtn');
+
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0x384252);
+    const aspect = container.clientWidth / container.clientHeight;
+    const frustum = 5.6;
+    const camera = new THREE.OrthographicCamera(
+      (-frustum * aspect) / 2,
+      (frustum * aspect) / 2,
+      frustum / 2,
+      -frustum / 2,
+      0.1,
+      100
+    );
+
+    const orbitRig = new THREE.Group();
+    orbitRig.position.set(0, 0.9, 0);
+    scene.add(orbitRig);
+
+    camera.position.set(4.6, 3.1, 6.6);
+    camera.lookAt(0, 0.85, 0);
+    orbitRig.add(camera);
+
+    const renderer = new THREE.WebGLRenderer({ antialias: true });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setSize(container.clientWidth, container.clientHeight);
+    renderer.shadowMap.enabled = true;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.15;
+    container.appendChild(renderer.domElement);
+
+    scene.add(new THREE.HemisphereLight(0xcfd8e3, 0x2a313b, 0.9));
+    const key = new THREE.DirectionalLight(0xfff4e6, 2.2);
+    key.position.set(2.5, 6.5, 4.5);
+    key.castShadow = true;
+    scene.add(key);
+
+    const makeMat = (r, g, b, roughness = 0.72, metalness = 0.0) =>
+      new THREE.MeshStandardMaterial({ color: new THREE.Color(r, g, b), roughness, metalness });
+
+    const wood = makeMat(0.42, 0.20, 0.075);
+    const woodLight = makeMat(0.58, 0.31, 0.12);
+    const woodDark = makeMat(0.29, 0.12, 0.045);
+    const metal = makeMat(0.075, 0.085, 0.095, 0.38, 0.65);
+    const groundMat = makeMat(0.16, 0.19, 0.22, 0.85);
+
+    const blenderRoot = new THREE.Group();
+    blenderRoot.rotation.x = -Math.PI / 2;
+    scene.add(blenderRoot);
+
+    function addBox(parent, pos, size, mat, cast = true) {
+      const mesh = new THREE.Mesh(new THREE.BoxGeometry(size[0], size[1], size[2]), mat);
+      mesh.position.set(pos[0], pos[1], pos[2]);
+      mesh.castShadow = cast;
+      mesh.receiveShadow = true;
+      parent.add(mesh);
+    }
+
+    addBox(blenderRoot, [0, 0, -0.13], [12, 12, 0.20], groundMat, false);
+    const W = 2.8, D = 1.8, bottom = 0.10, boardH = 0.34;
+    [-0.56, 0.0, 0.56].forEach((y, i) =>
+      addBox(blenderRoot, [0, y, 0.02], [W - 0.12, 0.50, 0.16], i === 1 ? woodDark : wood)
+    );
+    [["Front", -D / 2, 0], ["Back", D / 2, 1]].forEach(([, y, offset]) => {
+      for (let row = 0; row < 3; row++) {
+        const z = bottom + 0.22 + row * 0.43;
+        addBox(blenderRoot, [0, y, z], [W, 0.12, boardH], (row + offset) % 2 ? woodLight : wood);
+      }
+    });
+    [-W / 2, W / 2].forEach((x) => {
+      for (let row = 0; row < 3; row++) {
+        const z = bottom + 0.22 + row * 0.43;
+        addBox(blenderRoot, [x, 0, z], [0.12, D - 0.12, boardH], row % 2 ? wood : woodLight);
+      }
+    });
+    [-W / 2 + 0.09, W / 2 - 0.09].forEach((x) => {
+      [-D / 2 + 0.09, D / 2 - 0.09].forEach((y) => {
+        addBox(blenderRoot, [x, y, 0.92], [0.18, 0.18, 1.60], woodDark);
+      });
+    });
+    [-D / 2 + 0.05, D / 2 - 0.05].forEach((y) => {
+      addBox(blenderRoot, [0, y, 1.73], [W, 0.16, 0.16], woodLight);
+    });
+    [-W / 2 + 0.05, W / 2 - 0.05].forEach((x) => {
+      addBox(blenderRoot, [x, 0, 1.73], [0.16, D - 0.12, 0.16], wood);
+    });
+    const nailGeo = new THREE.CylinderGeometry(0.035, 0.035, 0.018, 8);
+    [-1.20, -0.55, 0.55, 1.20].forEach((x) => {
+      [0.52, 0.95, 1.38].forEach((z) => {
+        const nail = new THREE.Mesh(nailGeo, metal);
+        nail.position.set(x, -D / 2 - 0.068, z);
+        nail.castShadow = true;
+        blenderRoot.add(nail);
+      });
+    });
+
+    let playing = true;
+    let currentFrame = 1;
+    let lastStep = performance.now();
+
+    function applyFrame(f) {
+      currentFrame = f;
+      const deg = ((f - 1) / 120) * 360;
+      orbitRig.rotation.y = (deg * Math.PI) / 180;
+      slider.value = String(f);
+      frameLabel.textContent = `${f} / 120`;
+      hud.textContent = `Rig: Orbit | Frame: ${String(f).padStart(3, '0')} / 120 | Z Rotation: ${deg.toFixed(1)}° | LINEAR (3.0°/frame)`;
+    }
+    applyFrame(1);
+
+    playBtn.addEventListener('click', () => {
+      playing = !playing;
+      playBtn.textContent = playing ? 'Pause' : 'Play';
+      playBtn.classList.toggle('active', playing);
+    });
+    slider.addEventListener('input', () => {
+      playing = false;
+      playBtn.textContent = 'Play';
+      playBtn.classList.remove('active');
+      applyFrame(parseInt(slider.value, 10));
+    });
+
+    window.addEventListener('resize', () => {
+      const a = container.clientWidth / container.clientHeight;
+      camera.left = (-frustum * a) / 2;
+      camera.right = (frustum * a) / 2;
+      camera.updateProjectionMatrix();
+      renderer.setSize(container.clientWidth, container.clientHeight);
+    });
+
+    function animate(now) {
+      requestAnimationFrame(animate);
+      if (playing && now - lastStep >= 1000 / 24) {
+        lastStep = now;
+        applyFrame(currentFrame >= 120 ? 1 : currentFrame + 1);
+      }
+      renderer.render(scene, camera);
+    }
+    requestAnimationFrame(animate);
+
+    fetch('create_orbit_project.py').then((r) => r.text()).then((t) => {
+      document.getElementById('codeView').textContent = t;
+    });
+    document.getElementById('copyBtn').addEventListener('click', async () => {
+      await navigator.clipboard.writeText(document.getElementById('codeView').textContent);
+      const b = document.getElementById('copyBtn');
+      b.textContent = 'Copied!';
+      setTimeout(() => (b.textContent = 'Copy'), 1500);
+    });
+  </script>
+</body>
+</html>
