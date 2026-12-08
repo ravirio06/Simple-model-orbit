@@ -1,0 +1,8 @@
+*.blend1
+*.blend2
+*.blend@
+/simple_model_orbit.blend
+/simple_model_orbit_clip.mp4
+__pycache__/
+.DS_Store
+Thumbs.db
