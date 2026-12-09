@@ -1,6 +1,6 @@
 # Milestone 4 — A Simple Model Orbit
 
-Live clip evidence & interactive 3D inspector: **https://ravirio06.github.io/Simple-model-orbit-github/**
+Live clip evidence & interactive 3D inspector: **https://ravirio06.github.io/Simple-model-orbit/**
 
 ## Pass Checklist Coverage
 1. **Scene & `Orbit` Empty (`create_orbit_project.py`):** Locates the named `Orbit` empty (or builds the model, ground, and `Orbit` rig with parented camera).
